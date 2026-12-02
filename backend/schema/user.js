@@ -9,8 +9,8 @@ const ADMIN_EMAIL = 'admin@nexora.pe';
 function buildAuthUser(payload, passwordHash, isAdmin) {
   const normalized = {
     ...payload,
-    username: ADMIN_EMAIL,
-    role: isAdmin ? 'admin' : (payload.role || 'user')
+    username: payload.username,
+    role: isAdmin ? 'admin' : 'cliente'
   };
 
   return {

@@ -10,6 +10,9 @@ async function requireAdmin(req, res, next) {
     }
 
     const normalizedEmail = String(email).trim().toLowerCase();
+    if (req.user?.role !== 'admin') {
+    return next(new HttpError(403, 'Acceso solo para administradores'));
+}
 
     if (normalizedEmail !== ADMIN_EMAIL.toLowerCase()) {
         throw new HttpError(403, 'Acceso restringido al correo único de la empresa');
