@@ -1,4 +1,7 @@
-export const BASE_URL = (import.meta.env.VITE_API_URL || "http://localhost:3000").replace(/\/$/, "");
+export const BASE_URL = (
+  import.meta.env.VITE_API_URL ||
+  "https://backend-production-0b1dda7a.up.railway.app"
+).replace(/\/$/, "");
 
 // URL de una imagen guardada en el backend (carpeta /img)
 export const imageUrl = (name) => `${BASE_URL}/img/${encodeURIComponent(name)}`;
