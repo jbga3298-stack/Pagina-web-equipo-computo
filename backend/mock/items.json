@@ -1,0 +1,46 @@
+[
+  {
+    "id": 1,
+    "title": "Pokemon Azul",
+    "price": 9.99,
+    "image": "pokemon-azul.jpg"
+  },
+  {
+    "id": 2,
+    "title": "Pokemon Rojo",
+    "price": 9.99,
+    "image": "pokemon-rojo.jpg"
+  },
+  {
+    "id": 3,
+    "title": "Pokemon Verde",
+    "price": 9.99,
+    "image": "pokemon-verde.jpg"
+  },
+  {
+    "id": 4,
+    "title": "Pokemon Plata",
+    "price": 19.99,
+    "image": "pokemon-plata.jpg"
+  },
+  {
+    "id": 5,
+    "title": "Pokemon Oro",
+    "price": 19.99,
+    "image": "pokemon-oro.jpg"
+  },
+  {
+    "id": 6,
+    "title": "Sonic",
+    "price": 6.99,
+    "image": "sonic.jpg"
+  }
+
+  {
+    "id": 7,
+    "title": "Pokemon cristal",
+    "price": 20.99,
+    "image": "pokemon-cristal.jpg"
+  }
+]
+

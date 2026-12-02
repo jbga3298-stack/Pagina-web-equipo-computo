@@ -1,0 +1,78 @@
+@host = http://localhost:3000
+
+GET {{host}}/
+
+###
+GET {{host}}/items
+
+###
+GET {{host}}/items/1
+
+###
+POST {{host}}/items/item
+Content-Type: application/json
+
+{
+    "itemid": "1"
+}
+
+###
+GET {{host}}/img/pokemon-rojo.jpg
+
+###
+# Crear producto (requiere ADMIN_KEY en .env)
+POST {{host}}/items
+Content-Type: application/json
+x-admin-key: TU_ADMIN_KEY
+
+{
+    "title": "Sonic",
+    "price": 6.99,
+    "image": "sonic.jpg"
+}
+
+###
+# Paso 1 del pago: devuelve clientSecret y paymentIntentId
+POST {{host}}/create-payment-intent
+Content-Type: application/json
+
+{
+    "items": [
+        { "id": 1, "qty": 2 }
+    ]
+}
+
+###
+# Paso 2: crear la orden. Con REQUIRE_PAYMENT=true hay que enviar el paymentIntentId de un pago ya completado.
+# Con REQUIRE_PAYMENT=false (solo pruebas) se puede omitir.
+POST {{host}}/order
+Content-Type: application/json
+
+{
+    "email": "test@test.com",
+    "paymentIntentId": "pi_xxx",
+    "items": [
+        { "id": 1, "qty": 2 }
+    ]
+}
+
+###
+# Consultar órdenes de un cliente
+GET {{host}}/order?email=test@test.com
+
+###
+# Detalle de una orden (el email debe coincidir con el de la orden)
+GET {{host}}/order/1?email=test@test.com
+
+###
+POST {{host}}/items
+Content-Type: application/json
+x-admin-key: mi_clave_admin_nexora_2026_segura
+
+{
+    "title": "pokemon cristal",
+    "price": 28.99,
+    "image": "pokemon-cristal.jpg"
+}
+
+##

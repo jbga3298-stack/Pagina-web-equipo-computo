@@ -422,5 +422,12 @@ FodyWeavers.xsd
 *.msm
 *.msp
 
+# NEXORA - React y Node.js
+.env
+.env.*
+!.env.example
+dist/
+build/
+coverage/
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
